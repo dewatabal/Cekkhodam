@@ -1,0 +1,235 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cek Khodam — By Saputra</title>
+  <meta name="description" content="Website sederhana untuk 'cek khodam' — hiburan/estetika. Bukan nasihat profesional." />
+  <style>
+    :root{
+      --bg:#0b0710; --card:#0f1724; --accent:#7c4dff; --accent-2:#00d4ff; --glass: rgba(255,255,255,0.03);
+      --radius:16px; --mono: 'Segoe UI Mono', ui-monospace, monospace;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef8;background:linear-gradient(180deg,var(--bg),#071022 60%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:100%;max-width:980px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:72px;height:72px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 30px rgba(0,0,0,0.6);font-weight:800}
+    .logo span{font-family:var(--mono);letter-spacing:0.6px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:#a9bfd6}main{display:grid;grid-template-columns:1fr 420px;gap:20px}
+@media(max-width:880px){main{grid-template-columns:1fr}}
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(10,10,20,0.6);}
+
+form .field{display:flex;flex-direction:column;margin-bottom:12px}
+label{font-size:13px;color:#b9d3ff;margin-bottom:6px}
+input[type=text], input[type=date], select, textarea{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:10px;color:#e6eef8;font-size:14px}
+textarea{min-height:120px;resize:vertical}
+
+.actions{display:flex;gap:10px;align-items:center}
+button{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:10px 14px;border-radius:12px;color:#051025;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(124,77,255,0.15)}
+button.ghost{background:transparent;color:#9fb9d9;border:1px solid rgba(255,255,255,0.04)}
+
+.result{min-height:220px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;text-align:center;padding:16px}
+.orb{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), rgba(0,0,0,0.2)), linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#021; font-weight:800;filter:drop-shadow(0 12px 30px rgba(0,0,0,0.6));}
+.status{font-size:14px;color:#a9bfd6}
+
+.history{margin-top:12px;background:transparent;padding:10px;border-radius:10px;max-height:220px;overflow:auto}
+.item{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.015);font-size:13px}
+
+footer{margin-top:14px;color:#8fa7c8;font-size:13px;text-align:center}
+
+/* little animation for mystic vibe */
+.sparkles{position:absolute;pointer-events:none;inset:0}
+.note{font-size:12px;color:#9fb9d9}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span>SR</span></div>
+      <div>
+        <h1>Cek Khodam — By Saputra</h1>
+        <p class="lead">Alat ini untuk bercanda sama temen. Hasil hanya bersifat simulasi & hiburan.</p>
+      </div>
+    </header><main>
+  <section class="card">
+    <form id="form">
+      <div class="field">
+        <label for="name">Nama panggilan</label>
+        <input id="name" type="text" placeholder="Contoh: Saputra" required />
+      </div>
+
+      <div class="field">
+        <label for="birth">Tanggal lahir</label>
+        <input id="birth" type="date" />
+      </div>
+
+      <div class="field">
+        <label for="gender">Jenis kelamin (opsional)</label>
+        <select id="gender">
+          <option value="unknown">Rahasiakan</option>
+          <option value="male">Laki-laki</option>
+          <option value="female">Perempuan</option>
+          <option value="other">Lainnya</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="question">Pertanyaan / tujuan cek</label>
+        <textarea id="question" placeholder="Contoh: apakah khodam saya kuat? apakah cocok untuk dijadikan khodam?"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="check" type="button">Cek Khodam</button>
+        <button id="reset" type="button" class="ghost">Reset</button>
+        <div style="margin-left:auto;color:#9fb9d9;font-size:13px">Hiburan • Privasi di device</div>
+      </div>
+    </form>
+
+    <div class="history" id="history" aria-live="polite"></div>
+  </section>
+
+  <aside class="card">
+    <div class="result" id="result">
+      <div class="orb" id="orb">?</div>
+      <div class="status" id="status">Tekan "Cek Khodam" untuk memulai.</div>
+      <div class="note">Catatan: ini hanya simulasi. Jangan mengganti tindakan penting berdasarkan hasil ini.</div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Dibuat Saputra — untuk hiburan. Hasil tidak menggantikan nasihat profesional.
+</footer>
+
+  </div>  <script>
+    // utility: deterministic hash from string to integer
+    function hashString(s){
+      let h=2166136261n;
+      for(let i=0;i<s.length;i++){
+        h ^= BigInt(s.charCodeAt(i));
+        h *= 16777619n;
+      }
+      return Number(h % 1000000000n);
+    }
+
+    const khodams = [
+      {name:'Macan Tutul', vibe:'Lincah dan pelindung, energi gesit dan berani', offers:'Sesajen kecil, dupa', warn:'Perlu kontrol dan keberanian'},
+      {name:'Gajah Sumatera', vibe:'Kuat, sabar, pelindung keluarga', offers:'Bunga dan air, penghormatan', warn:'Butuh tanggung jawab besar'},
+      {name:'Orangutan', vibe:'Bijaksana, penyendiri, pelindung jiwa', offers:'Buah, doa', warn:'Cenderung menarik diri'},
+      {name:'Harimau Putih', vibe:'Kharismatik dan berani, pelindung yang menonjol', offers:'Minyak wangi, dupa', warn:'Energi intens perlu keseimbangan'},
+      {name:'Badak Jawa', vibe:'Teguh, protektif, tahan banting', offers:'Daun, ritual kecil', warn:'Perlu kesabaran dan waktu'},
+      {name:'Pocong', vibe:'Misterius dan mengawasi dari bayang', offers:'Liln kecil, doa', warn:'Sensitif terhadap lingkungan'},
+      {name:'Kuntilanak', vibe:'Emotif dan kuat dalam ikatan, pelindung keluarga', offers:'Bunga putih, doa', warn:'Perlu penghormatan agar tak terganggu'},
+      {name:'Genderuwo', vibe:'Kuat fisik dan protektif, agak nakal', offers:'Kain, dupa', warn:'Perlu batasan jelas'},
+      {name:'Wewe Gombel', vibe:'Pelindung anak-anak, perhatian pada keluarga', offers:'Makanan manis, doa', warn:'Memerlukan rasa hormat'},
+      {name:'Kuyang', vibe:'Energi malam, pengintai, penjaga rahasia', offers:'Dupa, malam hening', warn:'Jangan undang tanpa tujuan'},
+      {name:'Lembuswana', vibe:'Pelindung kerajaan/ruang besar, agung', offers:'Sesajen simbolis', warn:'Memerlukan penghormatan adat'},
+      {name:'Anoa', vibe:'Tenang, pelindung alam, rendah hati', offers:'Daun, hadiah kecil', warn:'Perlahan tapi kuat'},
+      {name:'Komodo', vibe:'Kuat, mampu bertahan, protektif', offers:'Dupa, penghormatan', warn:'Energi dominan'},
+      {name:'Elang Jawa', vibe:'Waspada, penglihatan tajam, pembimbing', offers:'Bulu simbolis, doa', warn:'Butuh kebebasan'},
+      {name:'Burung Cendrawasih', vibe:'Indah, membawa keberuntungan estetis', offers:'Bunga, nyanyian', warn:'Lebih sensitif pada keindahan'},
+      {name:'Tuyul', vibe:'Cepat dan lincah, pembawa rezeki (hiburan)', offers:'Mainan kecil, koin', warn:'Gunakan untuk hiburan saja'},
+      {name:'Babi Ngepet', vibe:'Misterius berkaitan rezeki, tipis', offers:'Sesajen kecil', warn:'Potensi kesalahpahaman'},
+      {name:'Sundel Bolong', vibe:'Energi pilu dan pelindung trauma', offers:'Bunga, doa', warn:'Perlu empati dalam hubungan'},
+      {name:'Jenglot', vibe:'Energi kuno dan magis, fokus pada kekuatan', offers:'Liln kecil, kain', warn:'Berisiko jika disalahgunakan'},
+      {name:'Lele Sangkuriang', vibe:'Pelindung air, adaptif', offers:'Air bersih, doa', warn:'Sensitif pada lingkungan air'},
+      {name:'Kucing Hutan', vibe:'Luwes, pengamat, pelindung malam', offers:'Ikan kecil, dupa', warn:'Kadang pemilih'},
+      {name:'Ayam Cemani', vibe:'Langka, membawa keberuntungan kuat', offers:'Bunga hitam, sesajen', warn:'Energi spesial perlu kehati-hatian'},
+      {name:'Cicak', vibe:'Pembawa tanda, pengamat halus', offers:'Doa sederhana', warn:'Sifatnya kecil dan cepat'},
+      {name:'Burung Merak', vibe:'Pencuri perhatian, pelindung estetika', offers:'Bunga, nyanyian', warn:'Perlu ruang untuk tampil'},
+      {name:'Kuda Lumping', vibe:'Energi ritus, penari pelindung', offers:'Kain, musik', warn:'Memerlukan ritual teratur'},
+      {name:'Buaya Muara', vibe:'Kuat, protektif wilayah, waspada', offers:'Dupa, penghormatan', warn:'Berbahaya jika dipicu'},
+      {name:'Banteng Jawa', vibe:'Kuat, pekerja keras, stabil', offers:'Daun, makanan', warn:'Tidak cepat beradaptasi'},
+      {name:'Monyet Ekor Panjang', vibe:'Cerdas, nakal, membantu kecerdasan sosial', offers:'Buah, mainan', warn:'Suka usil'},
+      {name:'Tarsius', vibe:'Waspada, penglihatan malam, kecil namun tajam', offers:'Doa, penjagaan malam', warn:'Rentan terhadap kebisingan'},
+      {name:'Cenderawasih Biru', vibe:'Langka, membawa keindahan dan pesona', offers:'Bunga, nyanyian', warn:'Perlu perawatan estetika'},
+      {name:'Setan Merah', vibe:'Energi kuat dan menggugah, berisiko', offers:'Dupa kuat', warn:'Gunakan hati-hati'},
+      {name:'Kolor Ijo', vibe:'Lelucon magis, usil namun membantu', offers:'Mainan kecil, sesajen', warn:'Kadang bikin repot'},
+      {name:'Palasik', vibe:'Pengganggu tradisi, namun peka terhadap adat', offers:'Upacara kecil', warn:'Perlu ritual aman'},
+      {name:'Nyi Roro Kidul', vibe:'Penguasa laut, sangat kuat spiritualnya', offers:'Bunga, doa di tepi laut', warn:'Hormati pantai dan adat'},
+      {name:'Siluman Ular', vibe:'Licik, pelindung rahasia dan transformasi', offers:'Dupa, benda kecil', warn:'Hati-hati pada perubahan besar'},
+      {name:'Kelabang', vibe:'Banyak energi kecil yang bekerja bersama', offers:'Dupa kecil', warn:'Bersifat kolektif'},
+      {name:'Beruang Madu', vibe:'Hangat, pelindung sumber daya', offers:'Madu, buah', warn:'Perlahan tapi kuat'},
+      {name:'Serigala', vibe:'Kerja tim, penjaga kelompok', offers:'Dupa, simbol ikatan', warn:'Butuh komunitas'},
+      {name:'Hiu Karang', vibe:'Penguasa laut terbuka, waspada dan cepat', offers:'Upacara laut', warn:'Tak suka gangguan'},
+      {name:'Rajawali', vibe:'Agung, pemburu, penjaga langit', offers:'Bulu simbolis, doa', warn:'Perlu kebebasan terbang'},
+      {name:'Lutung Kasarung', vibe:'Bijak dan membantu perjuangan, setia', offers:'Buah, doa', warn:'Perlu pengertian budaya'},
+      {name:'Kuda Sumba', vibe:'Cepat dan pemberani, cocok untuk perjalanan', offers:'Kain, ritual berkuda', warn:'Butuh aktivitas fisik'},
+      {name:'Ikan Arwana', vibe:'Pembawa rezeki, energi peruntungan', offers:'Air bersih, sesajen kecil', warn:'Perlu perawatan rutin'},
+      {name:'Jalak Bali', vibe:'Cerdas dan sosial, membawa pesan', offers:'Nyanyian, bunga', warn:'Butuh interaksi sosial'},
+      {name:'Kambing Etawa', vibe:'Produktif dan kuat, membawa keberkahan', offers:'Makanan sederhana', warn:'Perlu perhatian rutin'},
+      {name:'Kelelawar', vibe:'Penghubung malam, penglihatan indera', offers:'Doa malam', warn:'Aktif malam hari'},
+      {name:'Burung Hantu', vibe:'Pembawa kebijaksanaan malam, pengamat', offers:'Liln kecil, doa', warn:'Suka kesunyian'},
+      {name:'Ikan Cupang', vibe:'Energi juang kecil, semangat persaingan', offers:'Air bersih, doa', warn:'Sensitif pada lingkungan'},
+    ];
+
+    const resultsEl = document.getElementById('result');
+    const orb = document.getElementById('orb');
+    const status = document.getElementById('status');
+    const historyEl = document.getElementById('history');
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    document.getElementById('check').addEventListener('click',()=>{
+      const name = document.getElementById('name').value.trim();
+      if(!name){alert('Masukkan nama panggilan terlebih dahulu.');document.getElementById('name').focus();return}
+      const birth = document.getElementById('birth').value||'';
+      const gender = document.getElementById('gender').value;
+      const question = document.getElementById('question').value.trim();
+
+      // Show animation
+      orb.textContent='...';
+      orb.style.transform='scale(0.9)';
+      status.textContent='Membaca Khodam...';
+
+      // make a deterministic selection so repeated inputs give same output
+      const seed = name + '|' + birth + '|' + gender + '|' + question;
+      const h = hashString(seed);
+      const pick = khodams[h % khodams.length];
+
+      // small simulated delay then show
+      setTimeout(()=>{
+        orb.textContent = pick.name.split(' ').map(w=>w[0]).join('');
+        orb.style.transform='scale(1)';
+        const score = (h % 100) + 1; // 1-100
+        status.innerHTML = `Khodam terdeteksi: <strong>${pick.name}</strong><br>${pick.vibe}<br>Skor kecocokan: <strong>${score}/100</strong>`;
+
+        // recommendation text
+        const rec = document.createElement('div');
+        rec.className='item';
+        rec.innerHTML = `<strong>Rekomendasi:</strong> ${pick.offers}. <br><strong>Peringatan:</strong> ${pick.warn}.`;
+        // push to history
+        const hitem = document.createElement('div');
+        hitem.className='item';
+        const now = new Date().toLocaleString();
+        hitem.innerHTML = `<strong>${now}</strong> — <em>${name}</em> — ${pick.name} (Skor ${score})<br>${question? 'Pertanyaan: '+question : ''}`;
+
+        // clear and show
+        // remove previous recommendation if exists
+        const prevRec = resultsEl.querySelector('.item');
+        if(prevRec) prevRec.remove();
+        resultsEl.appendChild(rec);
+        historyEl.prepend(hitem);
+
+        // a tiny glow effect based on score
+        const glow = Math.min(40, 6 + Math.round(score/2));
+        orb.style.boxShadow = `0 12px ${glow}px rgba(124,77,255,0.18)`;
+
+      }, 900);
+    });
+
+    document.getElementById('reset').addEventListener('click',()=>{
+      document.getElementById('form').reset();
+      orb.textContent='?';
+      status.textContent='Tekan "Cek Khodam" untuk memulai.';
+    });
+
+    // small accessibility tweaks
+    document.getElementById('name').addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('check').click()}})
+  </script></body>
+</html>
